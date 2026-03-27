@@ -1,8 +1,15 @@
 .env
 userdata/
 backups/
-
 Thumbs.db
 desktop.ini
-
 *.log
+
+node_modules/
+npm-debug.log*
+package-lock.json
+
+mosquitto/data/
+mosquitto/log/
+influxdb_data/
+grafana_data/

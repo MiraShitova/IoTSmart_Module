@@ -1,28 +1,31 @@
-# IoT Smart System CI/CD — PR 15.2
+# City Air Quality IoT Monitoring System (Course Project)
 
-![Validation Status](https://github.com/MiraShitova/IoTSmart-15.2/actions/workflows/validate.yml/badge.svg)
-![Testing Status](https://github.com/MiraShitova/IoTSmart-15.2/actions/workflows/test.yml/badge.svg)
-![Build & Security](https://github.com/MiraShitova/IoTSmart-15.2/actions/workflows/build.yml/badge.svg)
-![Deployment Status](https://github.com/MiraShitova/IoTSmart-15.2/actions/workflows/deploy.yml/badge.svg)
+This project implements a distributed IoT system for monitoring urban air quality using 50+ simulated sensors, an Edge Gateway, and a Cloud-based data pipeline.
 
-## Pipeline Architecture
-Система використовує чотириступеневий пайплайн автоматизації:
-1. Validation: Перевірка синтаксису конфігураційних файлів OpenHAB та лінтинг YAML/JSON форматів.
-2. Automated Testing: Запуск юніт та інтеграційних тестів за допомогою Pytest для перевірки логіки правил.
-3. Build & Security: Збірка Docker-образу (Multi-stage) та сканування на вразливості сканером Trivy.
-4. Deployment: Публікація перевірених конфігурацій як артефактів збірки.
+## Architecture
+The system follows the **Edge-to-Cloud** paradigm:
+- **Edge Layer:** 50+ AQI Sensors (simulated) using **SenML** format.
+- **Gateway Layer:** Node.js application for data ingestion, Edge AI classification, and filtering.
+- **Cloud/Infrastructure Layer:** - **MQTT Broker:** Eclipse Mosquitto (standard-based interoperability).
+  - **Storage:** InfluxDB (Time-series database for raw data).
+  - **Visualization:** Grafana (Real-time dashboards).
 
-## Workflow Descriptions
-- validate.yml: Виконує syntax check для Items, Things, Sitemaps та Rules DSL.
-- test.yml: Проводить автоматичне тестування логічних виразів у правилах.
-- build.yml: Забезпечує інтеграцію з Docker та виконання security scanning.
-- deploy.yml: Відповідає за Artifact publishing та збереження стабільних версій коду.
+[Image of IoT architecture diagram showing sensors connecting to a gateway then to a cloud server]
 
-## Testing Strategy
-- Unit Tests: Перевірка окремих елементів Rules DSL та наявності необхідних Items.
-- Integration Tests: Валідація зв'язків між фізичними описами (Things) та віртуальними об'єктами.
-- Configuration Tests: Перевірка цілісності структури папок та форматів файлів.
-- Regression Tests: Запобігання помилкам у існуючій логіці при додаванні нових функцій.
+## Features
+- **Interoperability:** Uses **oneM2M** concepts and **SenML (RFC 8428)** data formats.
+- **Edge AI:** Local data classification (Good/Unhealthy/Hazardous) directly on the gateway to reduce cloud latency.
+- **DevOps:** Fully containerized using **Docker Compose** with healthchecks.
+- **CI/CD:** Automated testing and build pipeline via GitHub Actions.
 
-## Docker Image Strategy
-Використовується Multi-stage Dockerfile для оптимізації розміру образу та розділення середовища тестування від середовища виконання. Додатково впроваджено Image tagging strategy на основі Git tags.
+## Tech Stack
+- **Protocols:** MQTT, HTTP.
+- **Database:** InfluxDB 2.7.
+- **Visualization:** Grafana.
+- **Runtime:** Node.js.
+- **Infrastructure:** Docker & Docker Compose.
+
+## Analytics
+The system calculates:
+- Real-time PM2.5 averages via **Flux** queries.
+- Anomaly detection using Z-score logic at the Edge level.
