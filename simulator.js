@@ -10,7 +10,7 @@ client.on('connect', () => {
         const randomSensor = sensors[Math.floor(Math.random() * sensors.length)];
         const payload = {
             n: randomSensor, 
-            v: (Math.random() * 100).toFixed(2),
+            v: (Math.random() * 200).toFixed(2),
             u: "ug/m3", 
             t: new Date().toISOString()
         };

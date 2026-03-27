@@ -1,31 +1,35 @@
-# City Air Quality IoT Monitoring System (Course Project)
+# Система моніторингу якості повітря в місті
 
-This project implements a distributed IoT system for monitoring urban air quality using 50+ simulated sensors, an Edge Gateway, and a Cloud-based data pipeline.
+Даний проект реалізує розподілену IoT-систему для моніторингу якості повітря в місті з використанням 50+ симульованих датчиків, Edge Gateway та Cloud-пайплайну обробки даних.
 
 ## Architecture
-The system follows the **Edge-to-Cloud** paradigm:
-- **Edge Layer:** 50+ AQI Sensors (simulated) using **SenML** format.
-- **Gateway Layer:** Node.js application for data ingestion, Edge AI classification, and filtering.
-- **Cloud/Infrastructure Layer:** - **MQTT Broker:** Eclipse Mosquitto (standard-based interoperability).
-  - **Storage:** InfluxDB (Time-series database for raw data).
-  - **Visualization:** Grafana (Real-time dashboards).
-
-[Image of IoT architecture diagram showing sensors connecting to a gateway then to a cloud server]
+Система побудована на основі парадигми Edge-to-Cloud:
+* **Edge Layer:** 50+ датчиків AQI (симульовані), що використовують формат SenML.
+* **Gateway Layer:** Додаток на Node.js для збору даних, Edge AI класифікації та фільтрації.
+* **Cloud/Infrastructure Layer:**
+    * **MQTT Broker:** Eclipse Mosquitto забезпечення інтероперабельності.
+    * **Storage:** InfluxDB для збереження сирих даних.
+    * **Visualization:** Grafana.
 
 ## Features
-- **Interoperability:** Uses **oneM2M** concepts and **SenML (RFC 8428)** data formats.
-- **Edge AI:** Local data classification (Good/Unhealthy/Hazardous) directly on the gateway to reduce cloud latency.
-- **DevOps:** Fully containerized using **Docker Compose** with healthchecks.
-- **CI/CD:** Automated testing and build pipeline via GitHub Actions.
+* **Interoperability:** Використання концепцій oneM2M та форматів даних SenML (RFC 8428).
+* **Edge AI:** Локальна класифікація даних (Good/Unhealthy/Hazardous) безпосередньо на шлюзі для зменшення затримки та навантаження на хмару.
+* **DevOps:** Повна контейнеризація за допомогою Docker Compose з використанням healthchecks для моніторингу стану сервісів.
+* **CI/CD:** Автоматизований пайплайн тестування та збірки через GitHub Actions.  
 
 ## Tech Stack
-- **Protocols:** MQTT, HTTP.
-- **Database:** InfluxDB 2.7.
-- **Visualization:** Grafana.
-- **Runtime:** Node.js.
-- **Infrastructure:** Docker & Docker Compose.
+* **Protocols:** MQTT, HTTP.
+* **Database:** InfluxDB 2.7.
+* **Visualization:** Grafana.
+* **Runtime:** Node.js.
+* **Infrastructure:** Docker & Docker Compose.
 
 ## Analytics
-The system calculates:
-- Real-time PM2.5 averages via **Flux** queries.
-- Anomaly detection using Z-score logic at the Edge level.
+Система виконує:
+* Розрахунок середніх значень PM2.5 у реальному часі за допомогою Flux запитів.
+* Виявлення аномалій на основі логіки Z-score на рівні Edge.
+
+## Ethics & Legal
+* **Privacy:** Застосовано принцип Data minimization (персональні дані не збираються).
+* **Compliance:** Відповідність GDPR та Закону України про захист персональних даних. Анонімізація геолокації датчиків для захисту приватності мешканців.
+* **Transparency:** Відкритий доступ до екологічних даних для громадян через публічний інтерфейс моніторингу.
