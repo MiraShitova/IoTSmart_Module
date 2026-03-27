@@ -10,6 +10,7 @@
     * **MQTT Broker:** Eclipse Mosquitto забезпечення інтероперабельності.
     * **Storage:** InfluxDB для збереження сирих даних.
     * **Visualization:** Grafana.
+<img width="1524" height="555" alt="image" src="https://github.com/user-attachments/assets/65a3f658-20a4-4499-a5d7-d4f385f303cc" />
 
 ## Features
 * **Interoperability:** Використання концепцій oneM2M та форматів даних SenML (RFC 8428).
